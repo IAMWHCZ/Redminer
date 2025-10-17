@@ -134,3 +134,13 @@ export interface RedmineVersion {
   created_on: string;
   updated_on: string;
 }
+
+export interface RedmineActivity {
+  id: number;
+  event: string;
+  created_on: string;
+  author: RedmineUser;
+  project?: RedmineProject;
+  issue?: RedmineIssue;
+  details?: string;
+}

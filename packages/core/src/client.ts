@@ -13,6 +13,7 @@ import {
   RedmineTimeEntry,
   CreateTimeEntryOptions,
   RedmineVersion,
+  RedmineActivity,
 } from './types';
 
 export class RedmineClient {
@@ -206,6 +207,25 @@ export class RedmineClient {
         'Content-Type': 'multipart/form-data',
       },
     });
+    return response.data;
+  }
+
+  // 活动相关 API
+  async listActivities(options: ListOptions = {}): Promise<{ activities: RedmineActivity[]; total_count: number; offset: number; limit: number }> {
+    const params = new URLSearchParams();
+    Object.entries(options).forEach(([key, value]) => {
+      if (value !== undefined) {
+        if (Array.isArray(value)) {
+          value.forEach(v => params.append(key, v.toString()));
+        } else {
+          params.append(key, value.toString());
+        }
+      }
+    });
+
+    const response = await this.client.get<{ activities: RedmineActivity[]; total_count: number; offset: number; limit: number }>(
+      `/activities.json?${params.toString()}`
+    );
     return response.data;
   }
 }
