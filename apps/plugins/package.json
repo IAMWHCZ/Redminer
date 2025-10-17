@@ -1,0 +1,37 @@
+{
+  "name": "redminer@browser-plugin",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc -b && vite build",
+    "build:ext": "tsc -b && vite build && node scripts/build-extension.js",
+    "lint": "biome lint .",
+    "lint:fix": "biome check --apply .",
+    "clean": "rimraf dist",
+    "format": "biome format --write .",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "react": "^18.2.0",
+    "react-dom": "^18.2.0",
+    "i18next": "^23.7.6",
+    "react-i18next": "^13.5.0",
+    "@redminer/types": "workspace:*",
+    "@redminer/utils": "workspace:*"
+  },
+  "devDependencies": {
+    "@types/chrome": "^0.1.24",
+    "@types/node": "^24.6.0",
+    "@types/react": "^18.2.0",
+    "@types/react-dom": "^18.2.0",
+    "@vitejs/plugin-react-swc": "^4.1.0",
+    "biome": "^0.3.3",
+    "globals": "^16.4.0",
+    "prettier": "^3.4.2",
+    "rimraf": "^6.0.1",
+    "typescript": "~5.9.3",
+    "vite": "^7.1.7"
+  }
+}

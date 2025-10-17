@@ -1,0 +1,96 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+  output   = "../generated/prisma"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model RedmineConfig {
+  id        Int      @id @default(autoincrement())
+  baseUrl   String
+  apiKey    String
+  isActive  Boolean  @default(true)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@map("redmine_configs")
+}
+
+model Project {
+  id          Int      @id @default(autoincrement())
+  redmineId   Int      @unique
+  name        String
+  identifier  String   @unique
+  description String?
+  status      Int      @default(1) // 1: active, 5: closed
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  issues Issue[]
+
+  @@map("projects")
+}
+
+model User {
+  id           Int      @id @default(autoincrement())
+  redmineId    Int      @unique
+  login        String   @unique
+  firstname    String
+  lastname     String
+  mail         String
+  createdOn    DateTime @default(now())
+  lastLoginOn  DateTime?
+
+  assignedIssues Issue[] @relation("AssignedIssues")
+  authoredIssues Issue[] @relation("AuthoredIssues")
+
+  @@map("users")
+}
+
+model Issue {
+  id             Int      @id @default(autoincrement())
+  redmineId      Int      @unique
+  subject        String
+  description    String?
+  projectId      Int
+  statusId       Int
+  statusName     String
+  priorityId     Int
+  priorityName   String
+  assignedToId   Int?
+  authorId       Int
+  createdOn      DateTime @default(now())
+  updatedOn      DateTime @updatedAt
+
+  project   Project @relation(fields: [projectId], references: [id])
+  assignedTo User?   @relation("AssignedIssues", fields: [assignedToId], references: [id])
+  author    User    @relation("AuthoredIssues", fields: [authorId], references: [id])
+
+  @@map("issues")
+}
+
+model Activity {
+  id          Int      @id @default(autoincrement())
+  type        String   // issue_created, issue_updated, issue_closed, etc.
+  description String
+  createdAt   DateTime @default(now())
+
+  @@map("activities")
+}
+
+model Config {
+  id          Int      @id @default(autoincrement())
+  key         String   @unique
+  value       String
+  description String?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  @@map("configs")
+}

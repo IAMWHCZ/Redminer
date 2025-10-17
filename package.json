@@ -1,0 +1,52 @@
+{
+  "name": "redminer",
+  "version": "1.0.0",
+  "description": "Redmine Extension and Backend Monorepo",
+  "private": true,
+  "scripts": {
+    "build": "turbo run build",
+    "dev": "turbo run dev",
+    "lint": "turbo run lint",
+    "test": "turbo run test",
+    "clean": "turbo run clean",
+    "format": "turbo run format",
+    "prepare": "husky",
+    "commit": "cz",
+    "dev:admin": "pnpm --filter admin dev",
+    "build:admin": "pnpm --filter admin build",
+    "dev:plugins": "pnpm --filter redminer@browser-plugin dev",
+    "build:plugins": "pnpm --filter redminer@browser-plugin build",
+    "dev:mobile": "pnpm --filter @redminer/mobile dev",
+    "build:mobile": "pnpm --filter @redminer/mobile build",
+    "android": "pnpm --filter @redminer/mobile android",
+    "ios": "pnpm --filter @redminer/mobile ios"
+  },
+  "keywords": [
+    "redmine",
+    "monorepo",
+    "browser-extension",
+    "nestjs"
+  ],
+  "author": "",
+  "license": "ISC",
+  "packageManager": "pnpm@10.15.1",
+  "devDependencies": {
+    "@commitlint/cli": "^19.6.1",
+    "@commitlint/config-conventional": "^19.6.0",
+    "biome": "^0.3.3",
+    "commitizen": "^4.3.1",
+    "cz-conventional-changelog": "^3.3.0",
+    "husky": "^9.1.7",
+    "turbo": "^2.4.4"
+  },
+  "config": {
+    "commitizen": {
+      "path": "cz-conventional-changelog"
+    }
+  },
+  "dependencies": {
+    "core": "link:C:/Users/cheng_zhuo/AppData/Local/pnpm/global/5/node_modules/packages/core",
+    "@redminer/types": "workspace:*",
+    "@redminer/utils": "workspace:*"
+  }
+}

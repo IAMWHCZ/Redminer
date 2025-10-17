@@ -1,0 +1,9 @@
+packages:
+  - packages/**
+  - apps/**
+  - backends/**
+
+nodeLinker: hoisted
+
+overrides:
+  core: link:C:/Users/cheng_zhuo/AppData/Local/pnpm/global/5/node_modules/packages/core

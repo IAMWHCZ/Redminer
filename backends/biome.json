@@ -1,0 +1,24 @@
+{
+  "extends": ["../../biome.json"],
+  "linter": {
+    "enabled": true,
+    "rules": {
+      "recommended": true,
+      "style": {
+        "noUnusedVariables": "error",
+        "useConst": "error",
+        "noVar": "error"
+      },
+      "suspicious": {
+        "noExplicitAny": "warn",
+        "noFloatingPromises": "warn"
+      },
+      "complexity": {
+        "noBannedTypes": "error"
+      }
+    }
+  },
+  "javascript": {
+    "globals": ["jest", "describe", "it", "expect", "beforeEach"]
+  }
+}

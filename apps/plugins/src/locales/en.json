@@ -1,0 +1,43 @@
+{
+  "app": {
+    "title": "Redminer",
+    "version": "v1.0.0",
+    "enabled": "Enabled",
+    "disabled": "Disabled"
+  },
+  "controls": {
+    "disableExtension": "Disable Extension",
+    "enableExtension": "Enable Extension"
+  },
+  "settings": {
+    "title": "Settings",
+    "language": "Language",
+    "redmine": {
+      "title": "Redmine Configuration",
+      "baseUrl": "Base URL",
+      "baseUrlPlaceholder": "https://redmine.example.com",
+      "baseUrlRequired": "Base URL is required",
+      "apiKey": "API Key",
+      "apiKeyPlaceholder": "Enter your API key",
+      "apiKeyRequired": "API Key is required",
+      "apiSecretKey": "API Secret Key",
+      "apiSecretKeyPlaceholder": "Enter your API secret key",
+      "apiSecretKeyRequired": "API Secret Key is required",
+      "save": "Save Configuration",
+      "test": "Test Connection",
+      "connectionSuccess": "Connection successful!",
+      "connectionError": "Connection failed. Please check your settings."
+    }
+  },
+  "loading": "Loading...",
+  "error": "Error",
+  "retry": "Retry",
+  "setupRequired": "Setup Required",
+  "setupDescription": "Please configure Redmine connection first",
+  "openSettings": "Open Settings",
+  "currentConfig": "Current Configuration",
+  "url": "URL",
+  "apiKey": "API Key",
+  "openRedmine": "Open Redmine",
+  "settings": "Settings"
+}

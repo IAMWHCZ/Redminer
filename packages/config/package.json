@@ -1,0 +1,21 @@
+{
+  "name": "@redminer/config",
+  "version": "1.0.0",
+  "description": "Shared configuration for Redminer monorepo",
+  "main": "index.js",
+  "scripts": {
+    "clean": "rimraf node_modules"
+  },
+  "keywords": ["config", "typescript", "eslint", "prettier"],
+  "author": "",
+  "license": "ISC",
+  "devDependencies": {
+    "typescript": "^5.7.3",
+    "prettier": "^3.4.2",
+    "biome": "^0.3.3",
+    "rimraf": "^6.0.1"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}

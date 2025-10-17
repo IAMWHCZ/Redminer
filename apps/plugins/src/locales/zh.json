@@ -1,0 +1,43 @@
+{
+  "app": {
+    "title": "Redminer",
+    "version": "v1.0.0",
+    "enabled": "已启用",
+    "disabled": "已禁用"
+  },
+  "controls": {
+    "disableExtension": "禁用扩展",
+    "enableExtension": "启用扩展"
+  },
+  "settings": {
+    "title": "设置",
+    "language": "语言",
+    "redmine": {
+      "title": "Redmine 配置",
+      "baseUrl": "基础路径",
+      "baseUrlPlaceholder": "https://redmine.example.com",
+      "baseUrlRequired": "基础路径不能为空",
+      "apiKey": "API 密钥",
+      "apiKeyPlaceholder": "请输入您的 API 密钥",
+      "apiKeyRequired": "API 密钥不能为空",
+      "apiSecretKey": "API Secret 密钥",
+      "apiSecretKeyPlaceholder": "请输入您的 API Secret 密钥",
+      "apiSecretKeyRequired": "API Secret 密钥不能为空",
+      "save": "保存配置",
+      "test": "测试连接",
+      "connectionSuccess": "连接成功！",
+      "connectionError": "连接失败，请检查您的设置。"
+    }
+  },
+  "loading": "加载中...",
+  "error": "错误",
+  "retry": "重试",
+  "setupRequired": "需要设置",
+  "setupDescription": "请先配置Redmine连接信息",
+  "openSettings": "打开设置",
+  "currentConfig": "当前配置",
+  "url": "URL",
+  "apiKey": "API密钥",
+  "openRedmine": "打开Redmine",
+  "settings": "设置"
+}

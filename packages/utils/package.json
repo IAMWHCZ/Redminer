@@ -1,0 +1,33 @@
+{
+  "name": "@redminer/utils",
+  "version": "1.0.0",
+  "description": "共享工具方法包",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "scripts": {
+    "build": "tsc",
+    "dev": "tsc --watch",
+    "clean": "rm -rf dist"
+  },
+  "keywords": [
+    "redmine",
+    "utils",
+    "shared"
+  ],
+  "author": "Redminer Team",
+  "license": "MIT",
+  "dependencies": {
+    "@redminer/types": "workspace:*",
+    "axios": "^1.6.0",
+    "date-fns": "^2.30.0"
+  },
+  "devDependencies": {
+    "typescript": "^5.2.2"
+  },
+  "files": [
+    "dist"
+  ],
+  "publishConfig": {
+    "access": "restricted"
+  }
+}
